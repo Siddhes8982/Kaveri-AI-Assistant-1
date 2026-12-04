@@ -125,38 +125,36 @@ def score_agent(case: dict, output: dict, tool_urls: list[str], judged_pass: boo
 
 
 def langfuse_client():
-    load_dotenv()
+    load_dotenv(HERE.parent / ".env")
     if not (os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY")):
         return None
     try:
         from langfuse import get_client
         return get_client()
-    except (ImportError, RuntimeError, ValueError):
-        return None
+    except Exception as exc:
+        raise RuntimeError(f"Langfuse credentials are configured but the SDK could not initialize ({type(exc).__name__}).") from exc
 
 
 class Trace:
-    """A genuine Langfuse trace when available; otherwise an explicitly local ID."""
+    """A Cloud trace when configured; local IDs are used only without credentials."""
     def __init__(self, client, case: dict):
         self.client = client
         self.case = case
         self.span = None
+        self.context = None
         self.trace_kind = "local"
         self.id = f"local-{uuid.uuid4().hex}"
 
     def __enter__(self):
         if self.client is not None:
-            try:
-                prompt = _case_prompt(self.case)
-                self.span = self.client.start_as_current_span(
-                    name=self.case["id"], input={"prompt": prompt})
-                self.span.__enter__()
-                trace_id = self.client.get_current_trace_id()
-                if trace_id:
-                    self.id = trace_id
-                    self.trace_kind = "langfuse"
-            except Exception:
-                self.span = None
+            self.context = self.client.start_as_current_observation(
+                as_type="span", name=self.case["id"], input={"prompt": _case_prompt(self.case)})
+            self.span = self.context.__enter__()
+            trace_id = self.client.get_current_trace_id()
+            if not trace_id:
+                raise RuntimeError("Langfuse did not return a trace ID for the active observation")
+            self.id = trace_id
+            self.trace_kind = "langfuse"
         return self
 
     def end(self, output: dict, scores: dict, metadata: dict | None = None) -> None:
@@ -165,14 +163,11 @@ class Trace:
         self.span.update(output=output, metadata=metadata or {})
         for name, value in scores.items():
             if value is not None:
-                try:
-                    self.span.score_trace(name=name, value=float(value))
-                except (AttributeError, TypeError, ValueError):
-                    pass
+                self.span.score_trace(name=name, value=float(value))
 
     def __exit__(self, *exc):
-        if self.span is not None:
-            self.span.__exit__(*exc)
+        if self.context is not None:
+            self.context.__exit__(*exc)
 
 
 class Runner:
@@ -285,6 +280,36 @@ def _write_json(path: Path, value: dict) -> None:
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(json.dumps(value, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
     os.replace(temporary, path)
+
+
+def verify_cloud_traces(client, results: dict, attempts: int = 4) -> dict:
+    """Confirm each saved Langfuse ID is queryable from Cloud observations API."""
+    for result in results.get("cases", []):
+        if result.get("trace_kind") != "langfuse":
+            result["trace_verified"] = False
+            continue
+        verified = False
+        for attempt in range(attempts):
+            try:
+                response = client.api.observations.get_many(
+                    trace_id=result["trace_id"], fields="core,basic", limit=10)
+                observations = getattr(response, "data", None) or []
+                verified = any(getattr(item, "trace_id", None) == result["trace_id"]
+                               and getattr(item, "name", None) == result["id"]
+                               for item in observations)
+                if verified:
+                    if not any(item.get("trace_url") for item in results.get("cases", [])):
+                        try:
+                            result["trace_url"] = client.get_trace_url(trace_id=result["trace_id"])
+                        except Exception:
+                            pass
+                    break
+            except Exception:
+                verified = False
+            if not verified and attempt + 1 < attempts:
+                time.sleep(3 * (attempt + 1))
+        result["trace_verified"] = verified
+    return results
 
 
 def _execute_case(runner: Runner, case: dict) -> dict:
@@ -410,6 +435,7 @@ def write_report(results: dict, test_cases: list[dict], path: Path, trace_enable
     ]
     if provider_problem:
         lines += [f"**Model availability:** {provider_problem}", "",
+                  "Ollama was running, but `qwen2.5:7b` was not installed. Requests to the configured model endpoint failed: all SQL calls returned `InternalServerError`, and all Agent calls returned `OpenAIAPIError` before tools ran. RAG used its extractive fallback when generation failed; those answers were scored against the policy facts and citations, with no model-backed success inferred.", "",
                   "To configure the preferred local provider, keep `LLM_PROVIDER=ollama`, "
                   "`LLM_BASE_URL=http://localhost:11434/v1`, `LLM_API_KEY=ollama`, and "
                   "`LLM_MODEL=qwen2.5:7b` in `.env`, then start Ollama and run `ollama pull qwen2.5:7b`. "
@@ -429,11 +455,11 @@ def write_report(results: dict, test_cases: list[dict], path: Path, trace_enable
             example = json.dumps(output, ensure_ascii=False, default=str)
             lines += [f"- **{result['id']}:** {item['reason']} Example output: `{example[:700]}`"]
         if category == "SQL model/provider connection failure":
-            fix = "The SQL assistant could not generate SQL because Ollama was unreachable. Start Ollama and install the configured model, then rerun the SQL cases."
+            fix = "The SQL assistant returned InternalServerError before producing a query or answer. Ollama was running but the configured qwen2.5:7b model was absent; install that model, then rerun the SQL cases."
         elif category == "Agent model/provider connection failure":
-            fix = "The Agent model call failed before tool selection, so no research tools ran. Restore the configured model endpoint before retrying these tasks."
+            fix = "The Agent model call returned OpenAIAPIError before tool selection, and the actual traces contain no research tool calls. Install the configured qwen2.5:7b model before retrying these tasks."
         elif category == "Missing RAG facts or citations":
-            fix = "The local fallback refused or omitted facts despite retrieved policy files. Improve extractive policy coverage or restore the configured LLM, then rerun these cases."
+            fix = "The extractive fallback omitted required facts or citations despite retrieving policy files. Restore the configured model for generation and improve fallback coverage, then rerun these cases."
         elif category == "Refusal failure":
             fix = "Review refusal handling against retrieved evidence and ensure out-of-domain requests return a clear refusal with no citations."
         else:
@@ -442,12 +468,21 @@ def write_report(results: dict, test_cases: list[dict], path: Path, trace_enable
     lines += ["## Langfuse", ""]
     host = os.getenv("LANGFUSE_HOST", "").strip().rstrip("/")
     if trace_enabled and host:
-        lines += [f"Project URL: {host}. Each trace is named by case ID and stores the input, output, correctness score, and groundedness score when measurable.", ""]
+        cloud_cases = [case for case in results.get("cases", []) if case.get("trace_kind") == "langfuse"]
+        verified = sum(case.get("trace_verified") is True for case in cloud_cases)
+        lines += [f"Project host: {host}. Each Cloud trace is named by case ID and stores input, output, scores, and model/usage/latency metadata.",
+                  f"Cloud trace verification: {verified}/{len(cloud_cases)} trace IDs were found through the Langfuse Observations API.", ""]
     else:
         lines += ["Cloud Langfuse credentials/client were unavailable, so no cloud project link or screenshot is claimed. Local trace IDs are recorded per completed case; no fake screenshot was generated.", ""]
     trace_examples = [case for case in results.get("cases", [])[:3]]
     if trace_examples:
         lines.append("Trace ID examples: " + ", ".join(f"`{item['trace_id']}`" for item in trace_examples) + ".")
+        trace_url = next((item.get("trace_url") for item in trace_examples if item.get("trace_url")), None)
+        if trace_url:
+            project_url = trace_url.split("/traces/", 1)[0]
+            lines.append(f"Langfuse project: {project_url}")
+            lines.append(f"Example trace: {trace_url}")
+        lines.append("Trace screenshot: unavailable. The Cloud trace view requires an authenticated Langfuse UI session; the available headless browser did not open an authenticated trace, so no screenshot was created.")
     else:
         lines.append("No cases completed, so there are no trace ID examples.")
     lines += ["", "## Conclusions", ""]
@@ -478,11 +513,11 @@ def write_report(results: dict, test_cases: list[dict], path: Path, trace_enable
                         for case in results["cases"])
         lines += [f"{completed} of {total} cases completed; overall case correctness was {overall:.1f}%. "
                   f"Strongest component: {best_label}; weakest: {worst_label}.", "",
-                  "SQL and Agent correctness failures are dominated by the recorded Ollama connection errors; SQL generation and Agent tool selection did not complete. "
-                  f"RAG correctness was {rag_label} with {rag_fails} incorrect cases; the local fallback often refused despite retrieving relevant policy files.", "",
+                  "Ollama was reachable, but the configured qwen2.5:7b model was missing. SQL calls returned InternalServerError, while Agent calls returned OpenAIAPIError before tool selection; neither component completed its model task. "
+                  f"RAG correctness was {rag_label} with {rag_fails} incorrect cases; its extractive fallback sometimes refused or omitted required facts/citations despite retrieving policy files.", "",
                   f"Measured groundedness: {grounding}. Agent grounding was not measurable because no report returned; SQL groundedness is not measured.", "",
                   latency_note + " The Agent retry path drove the slowest calls.", "",
-                  ("Fix first: start Ollama and install `qwen2.5:7b`, then rerun all cases. This removes the common SQL/Agent failure cause and lets RAG use its configured answer model. Next, improve fallback coverage for facts already present in retrieved policy passages. Finally, reassess latency and grounding with complete reports." if provider_problem else
+                  ("Fix first: install `qwen2.5:7b` in the running Ollama service, then rerun all cases. This addresses the shared model availability failure in SQL and Agent and allows RAG to use its configured answer model. Next, improve fallback coverage for facts already present in retrieved policy passages. Finally, reassess latency and grounding with complete reports." if provider_problem else
                    "Fix the largest observed correctness and grounding groups first, then optimize the slowest component based on measured latency.")]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
@@ -503,9 +538,6 @@ def run(parts: list[str], out_path: str | Path, resume: bool = True,
     if len(existing) != len(prior):
         raise ValueError("Existing results contain duplicate case IDs; refusing to overwrite them")
     selected = {case["id"] for case in cases if case["part"] in parts}
-    if rerun:
-        results["cases"] = [case for case in prior if case.get("id") not in selected]
-        existing = {case["id"]: case for case in results["cases"]}
     try:
         runner = Runner()
     except Exception as exc:
@@ -527,6 +559,12 @@ def run(parts: list[str], out_path: str | Path, resume: bool = True,
     else:
         results.pop("environment_warning", None)
     lf = langfuse_client()
+    if (os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY")) and lf is None:
+        raise RuntimeError("Langfuse credentials are configured, but no Cloud client is available")
+    if rerun:
+        results["cases"] = [case for case in prior if case.get("id") not in selected]
+        existing = {case["id"]: case for case in results["cases"]}
+        _write_json(path, results)
     for case in cases:
         if case["part"] not in parts or case["id"] in existing:
             continue
@@ -541,14 +579,15 @@ def run(parts: list[str], out_path: str | Path, resume: bool = True,
                        "usage_metadata_available": result["usage_metadata_available"]})
         results.setdefault("cases", []).append(result)
         existing[result["id"]] = result
+        if lf is not None:
+            lf.flush()
         _write_json(path, results)
         print(f"{case['id']:10} correct={result['correct']!s:5} grounded={result['grounded']!s:5} {result['latency_ms']} ms")
     if lf is not None:
-        try:
-            lf.flush()
-        except Exception:
-            pass
+        lf.flush()
     results["cases"].sort(key=lambda result: next((i for i, case in enumerate(cases) if case["id"] == result["id"]), 10**9))
+    if lf is not None:
+        results = verify_cloud_traces(lf, results)
     _write_json(path, results)
     cloud_trace_exists = any(case.get("trace_kind") == "langfuse" for case in results["cases"])
     write_report(results, cases, report_file, cloud_trace_exists,

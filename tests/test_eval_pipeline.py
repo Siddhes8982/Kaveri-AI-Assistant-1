@@ -117,6 +117,8 @@ def test_results_artifact_is_complete_or_explicitly_blocked():
     assert len(result_ids) == len(set(result_ids))
     assert sorted(result_ids) == sorted(expected_ids)
     assert len({result["trace_id"] for result in results["cases"]}) == len(results["cases"])
+    assert all(result.get("trace_kind") == "langfuse" for result in results["cases"])
+    assert all(result.get("trace_verified") is True for result in results["cases"])
     for result in results["cases"]:
         assert {"id", "part", "correct", "grounded", "latency_ms", "tokens_in",
                 "tokens_out", "cost_usd", "trace_id", "output"} <= set(result)
@@ -148,6 +150,8 @@ def test_resume_preserves_existing_completed_case(tmp_path, monkeypatch):
     monkeypatch.setattr(eval_runner, "Runner", ShouldNotRun)
     monkeypatch.setattr(eval_runner, "check_ollama_model", lambda _model: (True, ""))
     monkeypatch.setattr(eval_runner, "langfuse_client", lambda: None)
+    monkeypatch.delenv("LANGFUSE_PUBLIC_KEY", raising=False)
+    monkeypatch.delenv("LANGFUSE_SECRET_KEY", raising=False)
     resumed = eval_runner.run(["sql"], output_path, test_set_path=test_set,
                               report_path=tmp_path / "report.md")
     assert resumed["cases"] == [original]
