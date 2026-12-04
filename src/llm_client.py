@@ -47,6 +47,9 @@ class LLMConfig:
         load_dotenv()
         base_url = os.getenv("LLM_BASE_URL", "").strip()
         api_key = os.getenv("LLM_API_KEY", "").strip()
+        # Ollama's OpenAI-compatible endpoint accepts the documented placeholder key.
+        if not api_key and os.getenv("LLM_PROVIDER", "").strip().casefold() == "ollama":
+            api_key = "ollama"
         model = os.getenv("LLM_MODEL", "").strip()
         missing = [name for name, value in (("LLM_BASE_URL", base_url),
                   ("LLM_API_KEY", api_key), ("LLM_MODEL", model)) if not value]
@@ -66,6 +69,7 @@ class Reply:
     streamed: bool = False
     chunks: int = 0
     latency_ms: int = 0
+    usage: dict[str, int] = field(default_factory=dict)
 
 
 class RunLog:
@@ -112,6 +116,24 @@ class LLMClient:
         self.log = log or RunLog()
         self.max_retries = max_retries
         self.sleep = sleep or time.sleep
+        self.usage = {"tokens_in": 0, "tokens_out": 0}
+        # Some OpenAI-compatible providers omit token usage, especially on streams.
+        # Keep this separate from the public counter so missing counts are never guessed.
+        self.usage_metadata_missing = 0
+
+    def _record_usage(self, usage: Any, reply: Reply) -> None:
+        prompt = getattr(usage, "prompt_tokens", None)
+        completion = getattr(usage, "completion_tokens", None)
+        if prompt is None and isinstance(usage, dict):
+            prompt = usage.get("prompt_tokens")
+        if completion is None and isinstance(usage, dict):
+            completion = usage.get("completion_tokens")
+        if isinstance(prompt, int) and isinstance(completion, int):
+            reply.usage = {"tokens_in": prompt, "tokens_out": completion}
+            self.usage["tokens_in"] += prompt
+            self.usage["tokens_out"] += completion
+        else:
+            self.usage_metadata_missing += 1
 
     def _call(self, **kwargs: Any) -> Any:
         for attempt in range(1, self.max_retries + 1):
@@ -137,6 +159,7 @@ class LLMClient:
         reply = Reply(streamed=stream, model=self.model)
         if not stream:
             response = self._call(messages=messages, **extra)
+            self._record_usage(getattr(response, "usage", None), reply)
             reply.model = getattr(response, "model", None) or self.model
             message = response.choices[0].message
             reply.content = message.content or ""
@@ -146,9 +169,10 @@ class LLMClient:
             # Retry a stream only when it failed before yielding any text/tool fragment.
             for attempt in range(1, self.max_retries + 1):
                 try:
-                    stream_obj = self.create(model=self.model, messages=messages, stream=True, **extra)
+                    stream_obj = self.create(model=self.model, messages=messages, stream=True,
+                                             stream_options={"include_usage": True}, **extra)
                     reply.model = getattr(stream_obj, "model", None) or self.model
-                    self._consume_stream(stream_obj, reply, on_token)
+                    self._consume_stream(stream_obj, reply, on_token, self._record_usage)
                     break
                 except openai.RateLimitError as error:
                     if attempt == self.max_retries or reply.chunks or reply.tool_calls:
@@ -168,10 +192,13 @@ class LLMClient:
 
     @staticmethod
     def _consume_stream(stream_obj: Iterator[Any], reply: Reply,
-                        on_token: Callable[[str], None] | None) -> None:
+                        on_token: Callable[[str], None] | None,
+                        record_usage: Callable[[Any, Reply], None] | None = None) -> None:
         content: list[str] = []
         calls: dict[int, dict[str, str]] = {}
         for chunk in stream_obj:
+            if getattr(chunk, "usage", None) is not None and record_usage:
+                record_usage(chunk.usage, reply)
             if not chunk.choices:
                 continue
             delta = chunk.choices[0].delta

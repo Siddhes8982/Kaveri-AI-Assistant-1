@@ -36,7 +36,7 @@ def test_invalid_model_output_returns_safe_refusal(monkeypatch):
             return Reply("not json")
 
     result = rag.DocAssistant(BadClient()).query("question")
-    assert result == rag.REFUSAL
+    assert result == {**rag.REFUSAL, "retrieved": ["Leave_Policy.pdf"]}
     json.dumps(result)
 
 
@@ -47,7 +47,8 @@ def test_citation_is_limited_to_retrieved_source(monkeypatch):
         def chat(self, *_args, **_kwargs):
             return Reply(json.dumps({"answer": "12 days", "citations": [{"source": "Other.pdf", "page": 2}], "answer_days": 12, "refused": False}))
 
-    assert rag.DocAssistant(CitingClient()).query("question") == rag.REFUSAL
+    assert rag.DocAssistant(CitingClient()).query("question") == {
+        **rag.REFUSAL, "retrieved": ["Leave_Policy.pdf"]}
 
 
 def test_schema_dictionary_parses_five_authoritative_tables():

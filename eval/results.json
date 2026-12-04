@@ -1,0 +1,6 @@
+{
+  "model": "qwen2.5:7b",
+  "run_at": "2026-12-04T08:45:47+00:00",
+  "cases": [],
+  "provider_error": "Configured model 'qwen2.5:7b' is not installed in Ollama. Run: ollama pull qwen2.5:7b"
+}
