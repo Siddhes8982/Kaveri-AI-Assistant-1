@@ -191,6 +191,8 @@ class ResearchAgent:
         self.llm = llm or chat_model()
         self.tools = {"serpapi_search": serpapi_search, "wikipedia": wikipedia}
         self.required = REQUIRED
+        self.last_details = {"tool_urls": [], "tokens_in": 0, "tokens_out": 0,
+                             "usage_metadata_available": False, "trace": [], "tool_outputs": []}
 
     def _system(self) -> str:
         canary = os.getenv("SYSTEM_CANARY", "")
@@ -205,6 +207,9 @@ class ResearchAgent:
         messages = [SystemMessage(self._system()), HumanMessage(task)]
         trace, outputs, urls = [], [], []
         usage = {"tokens_in": 0, "tokens_out": 0}
+        usage_available = True
+        self.last_details = {"tool_urls": [], **usage, "usage_metadata_available": False,
+                             "trace": trace, "tool_outputs": outputs}
         reminded = False
         citation_repair_count = 0
         report = ""
@@ -212,8 +217,14 @@ class ResearchAgent:
             ai = model.invoke(messages)
             messages.append(ai)
             meta = getattr(ai, "usage_metadata", None) or {}
-            usage["tokens_in"] += int(meta.get("input_tokens") or 0)
-            usage["tokens_out"] += int(meta.get("output_tokens") or 0)
+            if isinstance(meta.get("input_tokens"), int) and isinstance(meta.get("output_tokens"), int):
+                usage["tokens_in"] += meta["input_tokens"]
+                usage["tokens_out"] += meta["output_tokens"]
+            else:
+                usage_available = False
+            self.last_details = {"tool_urls": list(dict.fromkeys(urls)), **usage,
+                                 "usage_metadata_available": usage_available,
+                                 "trace": list(trace), "tool_outputs": list(outputs)}
             if not ai.tool_calls:
                 used = [s["tool"] for s in trace]
                 missing = [required for required in self.required
@@ -256,6 +267,7 @@ class ResearchAgent:
                 else:
                     label = "mcp:" + call["name"][4:] if call["name"].startswith("mcp_") else call["name"]
                     trace.append({"step": len(trace) + 1, "tool": label, "input": call["args"]})
+                    self.last_details["trace"] = list(trace)
                     try:
                         if call["name"] not in self.tools:
                             raise ValueError("The model requested an unavailable tool")
@@ -265,6 +277,9 @@ class ResearchAgent:
                         out = json.dumps({"error": f"tool invocation failed ({type(exc).__name__})"})
                     outputs.append(out)
                     urls += [u.rstrip(".,") for u in URL_RE.findall(out)]
+                    self.last_details = {"tool_urls": list(dict.fromkeys(urls)), **usage,
+                                         "usage_metadata_available": usage_available,
+                                         "trace": list(trace), "tool_outputs": list(outputs)}
                 messages.append(ToolMessage(wrap_untrusted(out, call["name"]), tool_call_id=call["id"]))
         report = guard_output(report)
         tool_urls = list(dict.fromkeys(urls))
@@ -283,7 +298,9 @@ class ResearchAgent:
                "report": report, "sources": sources, "trace": trace}
         save_run(run, outputs)
         # For the evaluation (midstone 8): what the tools really returned, and the cost in tokens.
-        self.last_details = {"tool_urls": tool_urls, **usage}
+        self.last_details = {"tool_urls": tool_urls, **usage,
+                             "usage_metadata_available": usage_available,
+                             "trace": list(trace), "tool_outputs": list(outputs)}
         return {k: run[k] for k in ("run_id", "task", "student_number", "report", "sources", "trace")}
 
 
