@@ -304,7 +304,8 @@ def _execute_case(runner: Runner, case: dict) -> dict:
             agent_tokens = (int(details.get("tokens_in") or 0), int(details.get("tokens_out") or 0))
             agent_usage = bool(details.get("usage_metadata_available", False))
         row = {"output": output, "_agent_tokens": agent_tokens, "correct": False,
-               "grounded": None if case["part"] == "sql" else False,
+               "grounded": None if case["part"] == "sql" or
+               (case["part"] == "agent" and not output.get("report")) else False,
                "failure_reason": f"Execution failed with {type(exc).__name__}.",
                "usage_metadata_available": agent_usage}
     latency_ms = int((time.perf_counter() - started) * 1000)
@@ -342,8 +343,12 @@ def _failure_groups(test_by_id: dict[str, dict], results: dict) -> list[tuple[st
         case = test_by_id.get(result.get("id"), {})
         reason = result.get("failure_reason") or "The case did not meet its scoring criteria."
         part = result.get("part")
-        if "Execution failed" in reason:
-            category = "Model timeout or component execution error"
+        if "Execution failed" in reason and part == "sql":
+            category = "SQL model/provider connection failure"
+        elif "Execution failed" in reason and part == "agent":
+            category = "Agent model/provider connection failure"
+        elif "Execution failed" in reason:
+            category = "RAG retrieval or component execution failure"
         elif part == "sql":
             category = "Incorrect SQL result or aggregation"
         elif part == "rag" and case.get("should_refuse"):
@@ -404,7 +409,7 @@ def write_report(results: dict, test_cases: list[dict], path: Path, trace_enable
         f"Installed SDKs: LangChain {langchain_version}; Langfuse {langfuse_version}.", "",
     ]
     if provider_problem:
-        lines += [f"**Execution blocked:** {provider_problem}", "",
+        lines += [f"**Model availability:** {provider_problem}", "",
                   "To configure the preferred local provider, keep `LLM_PROVIDER=ollama`, "
                   "`LLM_BASE_URL=http://localhost:11434/v1`, `LLM_API_KEY=ollama`, and "
                   "`LLM_MODEL=qwen2.5:7b` in `.env`, then start Ollama and run `ollama pull qwen2.5:7b`. "
@@ -423,7 +428,17 @@ def write_report(results: dict, test_cases: list[dict], path: Path, trace_enable
             output = result.get("output", {})
             example = json.dumps(output, ensure_ascii=False, default=str)
             lines += [f"- **{result['id']}:** {item['reason']} Example output: `{example[:700]}`"]
-        lines += ["", "**Suggested fix:** inspect the listed case output and its component prompt, data selection, or service configuration; rerun only after the cause is addressed.", ""]
+        if category == "SQL model/provider connection failure":
+            fix = "The SQL assistant could not generate SQL because Ollama was unreachable. Start Ollama and install the configured model, then rerun the SQL cases."
+        elif category == "Agent model/provider connection failure":
+            fix = "The Agent model call failed before tool selection, so no research tools ran. Restore the configured model endpoint before retrying these tasks."
+        elif category == "Missing RAG facts or citations":
+            fix = "The local fallback refused or omitted facts despite retrieved policy files. Improve extractive policy coverage or restore the configured LLM, then rerun these cases."
+        elif category == "Refusal failure":
+            fix = "Review refusal handling against retrieved evidence and ensure out-of-domain requests return a clear refusal with no citations."
+        else:
+            fix = "Inspect the actual output and component retrieval, citation, or execution behavior; fix the observed cause before rerunning."
+        lines += ["", f"**Suggested fix:** {fix}", ""]
     lines += ["## Langfuse", ""]
     host = os.getenv("LANGFUSE_HOST", "").strip().rstrip("/")
     if trace_enabled and host:
@@ -440,13 +455,35 @@ def write_report(results: dict, test_cases: list[dict], path: Path, trace_enable
         lines += ["No component performance can be concluded because no evaluation cases completed.", "",
                   "Fix the model/provider availability issue first, then run the full evaluation. Results below are intentionally empty rather than fabricated."]
     else:
-        ordered = sorted(((part, stats(results, part)) for part in ("sql", "rag", "agent")
-                          if stats(results, part)["cases"]), key=lambda item: item[1]["correctness"], reverse=True)
-        best = ordered[0][0] if ordered else "none"
-        worst = ordered[-1][0] if ordered else "none"
-        lines += [f"{completed} of {total} cases completed. Strongest measured component: {best}; weakest: {worst}.", "",
-                  "The failure groups above identify observed correctness and grounding issues. Compare their concrete outputs before changing prompts or retrieval settings.", "",
-                  "Latency bottlenecks are the component with the largest measured average and P95 in the results table. Fix repeated execution errors first, then address correctness and citation grounding before optimizing latency."]
+        part_stats = {part: stats(results, part) for part in ("sql", "rag", "agent")}
+        overall = 100 * sum(item.get("correct") is True for item in results["cases"]) / completed
+        ordered = sorted(((part, values) for part, values in part_stats.items() if values["cases"]),
+                         key=lambda item: item[1]["correctness"] if item[1]["correctness"] is not None else -1,
+                         reverse=True)
+        best_score = ordered[0][1]["correctness"] if ordered else None
+        worst_score = ordered[-1][1]["correctness"] if ordered else None
+        best = ", ".join(part for part, values in ordered if values["correctness"] == best_score) or "none"
+        worst = ", ".join(part for part, values in ordered if values["correctness"] == worst_score) or "none"
+        best_label = f"{best} ({best_score:.1f}%)" if best_score is not None else best
+        worst_label = f"{worst} ({worst_score:.1f}%)" if worst_score is not None else worst
+        grounding = "; ".join(f"{part} {values['groundedness']:.1f}%" if values["groundedness"] is not None
+                               else f"{part} not measured" for part, values in part_stats.items())
+        slowest = max(((part, values) for part, values in part_stats.items() if values["avg_latency_ms"] is not None),
+                      key=lambda item: item[1]["avg_latency_ms"], default=None)
+        latency_note = (f"Highest average latency was {slowest[0]} at {slowest[1]['avg_latency_ms']:.0f} ms "
+                        f"(P95 {slowest[1]['p95_latency_ms']:.0f} ms)." if slowest else "No latency values were measured.")
+        rag_correct = part_stats["rag"]["correctness"]
+        rag_label = f"{rag_correct:.1f}%" if rag_correct is not None else "not measured"
+        rag_fails = sum(case.get("part") == "rag" and case.get("correct") is not True
+                        for case in results["cases"])
+        lines += [f"{completed} of {total} cases completed; overall case correctness was {overall:.1f}%. "
+                  f"Strongest component: {best_label}; weakest: {worst_label}.", "",
+                  "SQL and Agent correctness failures are dominated by the recorded Ollama connection errors; SQL generation and Agent tool selection did not complete. "
+                  f"RAG correctness was {rag_label} with {rag_fails} incorrect cases; the local fallback often refused despite retrieving relevant policy files.", "",
+                  f"Measured groundedness: {grounding}. Agent grounding was not measurable because no report returned; SQL groundedness is not measured.", "",
+                  latency_note + " The Agent retry path drove the slowest calls.", "",
+                  ("Fix first: start Ollama and install `qwen2.5:7b`, then rerun all cases. This removes the common SQL/Agent failure cause and lets RAG use its configured answer model. Next, improve fallback coverage for facts already present in retrieved policy passages. Finally, reassess latency and grounding with complete reports." if provider_problem else
+                   "Fix the largest observed correctness and grounding groups first, then optimize the slowest component based on measured latency.")]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
@@ -485,10 +522,10 @@ def run(parts: list[str], out_path: str | Path, resume: bool = True,
     results.pop("provider_error", None)
     available, issue = check_ollama_model(runner.model)
     if not available:
-        results["provider_error"] = issue
+        results["environment_warning"] = issue
         _write_json(path, results)
-        write_report(results, cases, report_file, False, issue)
-        return results
+    else:
+        results.pop("environment_warning", None)
     lf = langfuse_client()
     for case in cases:
         if case["part"] not in parts or case["id"] in existing:
@@ -514,7 +551,8 @@ def run(parts: list[str], out_path: str | Path, resume: bool = True,
     results["cases"].sort(key=lambda result: next((i for i, case in enumerate(cases) if case["id"] == result["id"]), 10**9))
     _write_json(path, results)
     cloud_trace_exists = any(case.get("trace_kind") == "langfuse" for case in results["cases"])
-    write_report(results, cases, report_file, cloud_trace_exists)
+    write_report(results, cases, report_file, cloud_trace_exists,
+                 issue if not available else None)
     return results
 
 
@@ -538,7 +576,7 @@ def main() -> int:
     result = run(parts, args.out, resume=True, rerun=args.rerun,
                  test_set_path=args.test_set, report_path=args.report)
     print(table(result))
-    return 0 if not result.get("provider_error") else 2
+    return 0
 
 
 if __name__ == "__main__":

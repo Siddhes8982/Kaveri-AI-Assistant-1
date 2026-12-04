@@ -107,6 +107,8 @@ def test_results_artifact_is_complete_or_explicitly_blocked():
     if not results_path.exists():
         return
     results = json.loads(results_path.read_text(encoding="utf-8"))
+    report = (ROOT / "eval" / "report.md").read_text(encoding="utf-8")
+    assert table(results) in report
     if results.get("provider_error"):
         assert results["cases"] == []
         return

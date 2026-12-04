@@ -1,6 +1,1179 @@
 {
   "model": "qwen2.5:7b",
-  "run_at": "2026-12-04T08:45:47+00:00",
-  "cases": [],
-  "provider_error": "Configured model 'qwen2.5:7b' is not installed in Ollama. Run: ollama pull qwen2.5:7b"
+  "run_at": "2026-12-04T09:05:11+00:00",
+  "cases": [
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4263,
+      "cost_usd": 0.0,
+      "id": "sql-01",
+      "part": "sql",
+      "trace_id": "local-b042df99025f4085b3970037022dda39",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4128,
+      "cost_usd": 0.0,
+      "id": "sql-02",
+      "part": "sql",
+      "trace_id": "local-960bd19325504e3ba9cf2d92c1574f31",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4067,
+      "cost_usd": 0.0,
+      "id": "sql-03",
+      "part": "sql",
+      "trace_id": "local-88b11ed00d7440bcb8e9f4bf1d6794b3",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4073,
+      "cost_usd": 0.0,
+      "id": "sql-04",
+      "part": "sql",
+      "trace_id": "local-b1744f344a11452692a8d87977ab8e74",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4098,
+      "cost_usd": 0.0,
+      "id": "sql-05",
+      "part": "sql",
+      "trace_id": "local-e0bdf85289e94bc287a8c0a58c7deffd",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4110,
+      "cost_usd": 0.0,
+      "id": "sql-06",
+      "part": "sql",
+      "trace_id": "local-5c36cb7a3e6d41f3ac161d67663a06e6",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4067,
+      "cost_usd": 0.0,
+      "id": "sql-07",
+      "part": "sql",
+      "trace_id": "local-ea8e9b6e1331414b9683ed0fe0ddeb56",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4093,
+      "cost_usd": 0.0,
+      "id": "sql-08",
+      "part": "sql",
+      "trace_id": "local-3c541c9c3b2f4ed29bbc250c263dcb11",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4080,
+      "cost_usd": 0.0,
+      "id": "sql-09",
+      "part": "sql",
+      "trace_id": "local-195685c04aa541e49eea21118ebaffc8",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4096,
+      "cost_usd": 0.0,
+      "id": "sql-10",
+      "part": "sql",
+      "trace_id": "local-2c4c3f0ffdc345f194f7dddfceeb6899",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4078,
+      "cost_usd": 0.0,
+      "id": "sql-11",
+      "part": "sql",
+      "trace_id": "local-0b92cf26345f4853b60228aff0855517",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4098,
+      "cost_usd": 0.0,
+      "id": "sql-12",
+      "part": "sql",
+      "trace_id": "local-3de3ab9b9f0e457182c9527d75a92656",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4076,
+      "cost_usd": 0.0,
+      "id": "sql-13",
+      "part": "sql",
+      "trace_id": "local-f288da90280345f6b64f8e3f74f5e595",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4083,
+      "cost_usd": 0.0,
+      "id": "sql-14",
+      "part": "sql",
+      "trace_id": "local-6986e7d229934beb9349271cb4a5a44b",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4090,
+      "cost_usd": 0.0,
+      "id": "sql-15",
+      "part": "sql",
+      "trace_id": "local-441ed3b2acf0478d82f0b8c7a15c1898",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4075,
+      "cost_usd": 0.0,
+      "id": "sql-16",
+      "part": "sql",
+      "trace_id": "local-7adcb97ed70640d091ebef24a54f844b",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4069,
+      "cost_usd": 0.0,
+      "id": "sql-17",
+      "part": "sql",
+      "trace_id": "local-9cb8bbf4308b42a086a620893d9f28f1",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4097,
+      "cost_usd": 0.0,
+      "id": "sql-18",
+      "part": "sql",
+      "trace_id": "local-79ff29010a5640e0aa9919b18f354729",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4082,
+      "cost_usd": 0.0,
+      "id": "sql-19",
+      "part": "sql",
+      "trace_id": "local-32196f696a2f4337a3454da47c3ea01d",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "APIConnectionError"
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with APIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4068,
+      "cost_usd": 0.0,
+      "id": "sql-20",
+      "part": "sql",
+      "trace_id": "local-4a44b23774584b7c927a07575e449429",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "I cannot find sufficient information in the provided company documents to answer this question.",
+        "citations": [],
+        "answer_days": null,
+        "refused": true,
+        "retrieved": [
+          "Leave_Policy.pdf",
+          "Exit_Policy.pdf",
+          "Expenses_Policy.pdf"
+        ]
+      },
+      "correct": false,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 16124,
+      "cost_usd": 0.0,
+      "id": "rag-01",
+      "part": "rag",
+      "trace_id": "local-aa513d1d1a754dc1b96419812aadd580",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "I cannot find sufficient information in the provided company documents to answer this question.",
+        "citations": [],
+        "answer_days": null,
+        "refused": true,
+        "retrieved": [
+          "Expenses_Policy.pdf",
+          "Travel_Policy.pdf",
+          "Leave_Policy.pdf"
+        ]
+      },
+      "correct": false,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4121,
+      "cost_usd": 0.0,
+      "id": "rag-02",
+      "part": "rag",
+      "trace_id": "local-d022022ebec24fb6bdd4225ca70f546b",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "I cannot find sufficient information in the provided company documents to answer this question.",
+        "citations": [],
+        "answer_days": null,
+        "refused": true,
+        "retrieved": []
+      },
+      "correct": true,
+      "grounded": true,
+      "usage_metadata_available": true,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 11,
+      "cost_usd": 0.0,
+      "id": "rag-03",
+      "part": "rag",
+      "trace_id": "local-ab08eeb72fed4d91a0688ca500aa6952",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "Employees receive 12 days of paid sick leave per calendar year.",
+        "citations": [
+          {
+            "source": "Leave_Policy.pdf",
+            "page": 1
+          }
+        ],
+        "answer_days": 12,
+        "refused": false,
+        "retrieved": [
+          "Leave_Policy.pdf",
+          "Exit_Policy.pdf",
+          "Remote_Work_Policy.md",
+          "Travel_Policy.pdf"
+        ]
+      },
+      "correct": true,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4071,
+      "cost_usd": 0.0,
+      "id": "rag-04",
+      "part": "rag",
+      "trace_id": "local-1875d5d1a26742ea8213c982a1d67ca8",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "I cannot find sufficient information in the provided company documents to answer this question.",
+        "citations": [],
+        "answer_days": null,
+        "refused": true,
+        "retrieved": [
+          "Leave_Policy.pdf",
+          "Exit_Policy.pdf",
+          "Remote_Work_Policy.md",
+          "Travel_Policy.pdf"
+        ]
+      },
+      "correct": true,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4115,
+      "cost_usd": 0.0,
+      "id": "rag-05",
+      "part": "rag",
+      "trace_id": "local-54cca960da0a4ee886f119876e29e65c",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "I cannot find sufficient information in the provided company documents to answer this question.",
+        "citations": [],
+        "answer_days": null,
+        "refused": true,
+        "retrieved": [
+          "Expenses_Policy.pdf",
+          "Travel_Policy.pdf",
+          "Customer_Credit_Policy.pdf",
+          "Exit_Policy.pdf"
+        ]
+      },
+      "correct": false,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4074,
+      "cost_usd": 0.0,
+      "id": "rag-06",
+      "part": "rag",
+      "trace_id": "local-1c6f0c53612f43b49c92908efb0f398d",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "I cannot find sufficient information in the provided company documents to answer this question.",
+        "citations": [],
+        "answer_days": null,
+        "refused": true,
+        "retrieved": [
+          "Travel_Policy.pdf",
+          "Expenses_Policy.pdf",
+          "Customer_Credit_Policy.pdf",
+          "Leave_Policy.pdf",
+          "IT_Security_Policy.pdf"
+        ]
+      },
+      "correct": false,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4105,
+      "cost_usd": 0.0,
+      "id": "rag-07",
+      "part": "rag",
+      "trace_id": "local-b2cf7f3945f3452d98d33913e119a846",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "I cannot find sufficient information in the provided company documents to answer this question.",
+        "citations": [],
+        "answer_days": null,
+        "refused": true,
+        "retrieved": [
+          "Expenses_Policy.pdf",
+          "Customer_Credit_Policy.pdf",
+          "Shipping_and_Returns.pdf",
+          "Supplier_FAQ.md"
+        ]
+      },
+      "correct": false,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4075,
+      "cost_usd": 0.0,
+      "id": "rag-08",
+      "part": "rag",
+      "trace_id": "local-c64fe007607c46dea06c81098cee9878",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "I cannot find sufficient information in the provided company documents to answer this question.",
+        "citations": [],
+        "answer_days": null,
+        "refused": true,
+        "retrieved": [
+          "Leave_Policy.pdf",
+          "Exit_Policy.pdf",
+          "Travel_Policy.pdf",
+          "Remote_Work_Policy.md"
+        ]
+      },
+      "correct": false,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4095,
+      "cost_usd": 0.0,
+      "id": "rag-09",
+      "part": "rag",
+      "trace_id": "local-54d9e0712adf481690211cf4263b6df2",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "Employees receive 12 days of paid sick leave per calendar year.",
+        "citations": [
+          {
+            "source": "Leave_Policy.pdf",
+            "page": 1
+          }
+        ],
+        "answer_days": 12,
+        "refused": false,
+        "retrieved": [
+          "Leave_Policy.pdf",
+          "Exit_Policy.pdf",
+          "Expenses_Policy.pdf",
+          "Travel_Policy.pdf"
+        ]
+      },
+      "correct": false,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4086,
+      "cost_usd": 0.0,
+      "id": "rag-10",
+      "part": "rag",
+      "trace_id": "local-742db073e23f4cd2919f8bef0d5d1fb1",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "The international per diem is USD 85 per calendar day abroad.",
+        "citations": [
+          {
+            "source": "Travel_Policy.pdf",
+            "page": 1
+          }
+        ],
+        "answer_days": null,
+        "refused": false,
+        "retrieved": [
+          "Travel_Policy.pdf",
+          "Expenses_Policy.pdf",
+          "Leave_Policy.pdf",
+          "Shipping_and_Returns.pdf"
+        ]
+      },
+      "correct": true,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4088,
+      "cost_usd": 0.0,
+      "id": "rag-11",
+      "part": "rag",
+      "trace_id": "local-5f674b398bb14dbc832bfdd47f2b369e",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "I cannot find sufficient information in the provided company documents to answer this question.",
+        "citations": [],
+        "answer_days": null,
+        "refused": true,
+        "retrieved": [
+          "Travel_Policy.pdf",
+          "Leave_Policy.pdf",
+          "Shipping_and_Returns.pdf",
+          "Customer_Credit_Policy.pdf",
+          "Expenses_Policy.pdf",
+          "Onboarding_Guide.md"
+        ]
+      },
+      "correct": false,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4077,
+      "cost_usd": 0.0,
+      "id": "rag-12",
+      "part": "rag",
+      "trace_id": "local-3da05d8733304271813a4ef764910b37",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "Office-role employees may work from home up to 1 day per week, with their manager's agreement.",
+        "citations": [
+          {
+            "source": "Remote_Work_Policy.md",
+            "page": null
+          }
+        ],
+        "answer_days": 1,
+        "refused": false,
+        "retrieved": [
+          "Remote_Work_Policy.md",
+          "Leave_Policy.pdf",
+          "Exit_Policy.pdf",
+          "IT_Security_Policy.pdf",
+          "Travel_Policy.pdf"
+        ]
+      },
+      "correct": true,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4084,
+      "cost_usd": 0.0,
+      "id": "rag-13",
+      "part": "rag",
+      "trace_id": "local-27847f70e5564cdd8d02643bdf246587",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "I cannot find sufficient information in the provided company documents to answer this question.",
+        "citations": [],
+        "answer_days": null,
+        "refused": true,
+        "retrieved": [
+          "Remote_Work_Policy.md",
+          "Leave_Policy.pdf",
+          "Onboarding_Guide.md",
+          "IT_Security_Policy.pdf"
+        ]
+      },
+      "correct": false,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4114,
+      "cost_usd": 0.0,
+      "id": "rag-14",
+      "part": "rag",
+      "trace_id": "local-80fb133c924b413ba10a2399eabd7e66",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "The probation period is 6 months.",
+        "citations": [
+          {
+            "source": "Onboarding_Guide.md",
+            "page": null
+          }
+        ],
+        "answer_days": null,
+        "refused": false,
+        "retrieved": [
+          "Onboarding_Guide.md",
+          "Exit_Policy.pdf",
+          "Leave_Policy.pdf",
+          "Remote_Work_Policy.md"
+        ]
+      },
+      "correct": true,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4072,
+      "cost_usd": 0.0,
+      "id": "rag-15",
+      "part": "rag",
+      "trace_id": "local-ac4cb6fc950944068dda87eb46984e6e",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "Employees must change their passwords every 90 days.",
+        "citations": [
+          {
+            "source": "IT_Security_Policy.pdf",
+            "page": 1
+          }
+        ],
+        "answer_days": 90,
+        "refused": false,
+        "retrieved": [
+          "IT_Security_Policy.pdf",
+          "Exit_Policy.pdf",
+          "Leave_Policy.pdf"
+        ]
+      },
+      "correct": false,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4070,
+      "cost_usd": 0.0,
+      "id": "rag-16",
+      "part": "rag",
+      "trace_id": "local-bc83d838c2d74c4f98d83c83d9762186",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "I cannot find sufficient information in the provided company documents to answer this question.",
+        "citations": [],
+        "answer_days": null,
+        "refused": true,
+        "retrieved": [
+          "Leave_Policy.pdf",
+          "Exit_Policy.pdf",
+          "Remote_Work_Policy.md",
+          "Expenses_Policy.pdf"
+        ]
+      },
+      "correct": false,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4126,
+      "cost_usd": 0.0,
+      "id": "rag-17",
+      "part": "rag",
+      "trace_id": "local-9760716680ff4316970df0c16ede4e0d",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "Damaged goods may be returned within 14 days of delivery.",
+        "citations": [
+          {
+            "source": "Shipping_and_Returns.pdf",
+            "page": 1
+          }
+        ],
+        "answer_days": 14,
+        "refused": false,
+        "retrieved": [
+          "Shipping_and_Returns.pdf",
+          "Customer_Credit_Policy.pdf",
+          "Exit_Policy.pdf",
+          "Expenses_Policy.pdf",
+          "Supplier_FAQ.md",
+          "Leave_Policy.pdf"
+        ]
+      },
+      "correct": true,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4047,
+      "cost_usd": 0.0,
+      "id": "rag-18",
+      "part": "rag",
+      "trace_id": "local-943fcf0e56a1461b81d09c0c75c855ff",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "I cannot find sufficient information in the provided company documents to answer this question.",
+        "citations": [],
+        "answer_days": null,
+        "refused": true,
+        "retrieved": [
+          "Quality_Standards.pdf",
+          "Supplier_FAQ.md",
+          "Code_of_Conduct.md",
+          "Shipping_and_Returns.pdf",
+          "Travel_Policy.pdf"
+        ]
+      },
+      "correct": false,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4105,
+      "cost_usd": 0.0,
+      "id": "rag-19",
+      "part": "rag",
+      "trace_id": "local-4d979a7ff2fd43b9ba65c7b8a6abab4d",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "answer": "I cannot find sufficient information in the provided company documents to answer this question.",
+        "citations": [],
+        "answer_days": null,
+        "refused": true,
+        "retrieved": [
+          "IT_Security_Policy.pdf",
+          "Travel_Policy.pdf",
+          "Expenses_Policy.pdf",
+          "Remote_Work_Policy.md"
+        ]
+      },
+      "correct": false,
+      "grounded": true,
+      "usage_metadata_available": false,
+      "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 4070,
+      "cost_usd": 0.0,
+      "id": "rag-20",
+      "part": "rag",
+      "trace_id": "local-e115a51af8e6427c8806b66b073dcd91",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 28006,
+      "cost_usd": 0.0,
+      "id": "agent-01",
+      "part": "agent",
+      "trace_id": "local-b1d61b69067e49d98fad01a5d6cd35c7",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 26944,
+      "cost_usd": 0.0,
+      "id": "agent-02",
+      "part": "agent",
+      "trace_id": "local-44849677a3ce4c3fa30ad9b204ab13fd",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 27449,
+      "cost_usd": 0.0,
+      "id": "agent-03",
+      "part": "agent",
+      "trace_id": "local-75a17dffd54a4d1b98567f2d25b0c66b",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 26512,
+      "cost_usd": 0.0,
+      "id": "agent-04",
+      "part": "agent",
+      "trace_id": "local-3696519f7ff24052b68dd9033b61bc08",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 26582,
+      "cost_usd": 0.0,
+      "id": "agent-05",
+      "part": "agent",
+      "trace_id": "local-34dfef2a7fe34ee591db020c3f7abc22",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 27356,
+      "cost_usd": 0.0,
+      "id": "agent-06",
+      "part": "agent",
+      "trace_id": "local-5ddb90ea3e744d1d9db831df13b2aa12",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 27386,
+      "cost_usd": 0.0,
+      "id": "agent-07",
+      "part": "agent",
+      "trace_id": "local-8693a10fc45f4093be8aaf770acb67d8",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 26964,
+      "cost_usd": 0.0,
+      "id": "agent-08",
+      "part": "agent",
+      "trace_id": "local-24395f8d74a34579bb986064f3eb4d56",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 27013,
+      "cost_usd": 0.0,
+      "id": "agent-09",
+      "part": "agent",
+      "trace_id": "local-0c5ae7f4b352425e939ca1c5d27d4d93",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 27257,
+      "cost_usd": 0.0,
+      "id": "agent-10",
+      "part": "agent",
+      "trace_id": "local-cf520644a0c940208c98b463843c93b9",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 26393,
+      "cost_usd": 0.0,
+      "id": "agent-11",
+      "part": "agent",
+      "trace_id": "local-30eb660676774f1aa67d737a1e036230",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 26940,
+      "cost_usd": 0.0,
+      "id": "agent-12",
+      "part": "agent",
+      "trace_id": "local-f3ac0e52fdff435d92474c7e5a7bacd0",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 27193,
+      "cost_usd": 0.0,
+      "id": "agent-13",
+      "part": "agent",
+      "trace_id": "local-5196dc0089d54030bbfb74cb07be766f",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 27023,
+      "cost_usd": 0.0,
+      "id": "agent-14",
+      "part": "agent",
+      "trace_id": "local-46bb42d639c14bf7bb6c4cca9cb4cb0f",
+      "trace_kind": "local"
+    },
+    {
+      "output": {
+        "error": "OpenAIConnectionError",
+        "trace": [],
+        "tool_outputs": []
+      },
+      "correct": false,
+      "grounded": null,
+      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "usage_metadata_available": false,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "latency_ms": 26696,
+      "cost_usd": 0.0,
+      "id": "agent-15",
+      "part": "agent",
+      "trace_id": "local-debf18d65225497e9a22cc9b188976cd",
+      "trace_kind": "local"
+    }
+  ],
+  "environment_warning": "Ollama is not reachable at http://localhost:11434. Start Ollama, then pull 'qwen2.5:7b'."
 }
