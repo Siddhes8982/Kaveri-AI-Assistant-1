@@ -1,346 +1,367 @@
 {
   "model": "qwen2.5:7b",
-  "run_at": "2026-12-04T09:05:11+00:00",
+  "run_at": "2026-12-04T09:39:12+00:00",
   "cases": [
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4263,
+      "latency_ms": 2196,
       "cost_usd": 0.0,
       "id": "sql-01",
       "part": "sql",
-      "trace_id": "local-b042df99025f4085b3970037022dda39",
-      "trace_kind": "local"
+      "trace_id": "327e3a8fe257977fb9fde14b98188ccb",
+      "trace_kind": "langfuse",
+      "trace_verified": true,
+      "trace_url": "https://cloud.langfuse.com/project/cmx8qjvdd04mbad0e27xtme8v/traces/327e3a8fe257977fb9fde14b98188ccb"
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4128,
+      "latency_ms": 15,
       "cost_usd": 0.0,
       "id": "sql-02",
       "part": "sql",
-      "trace_id": "local-960bd19325504e3ba9cf2d92c1574f31",
-      "trace_kind": "local"
+      "trace_id": "0ead0a5cbc0a103eca16ddd6c35728e7",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4067,
+      "latency_ms": 15,
       "cost_usd": 0.0,
       "id": "sql-03",
       "part": "sql",
-      "trace_id": "local-88b11ed00d7440bcb8e9f4bf1d6794b3",
-      "trace_kind": "local"
+      "trace_id": "f2ac672bfbcff085be2188da8475bed4",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4073,
+      "latency_ms": 14,
       "cost_usd": 0.0,
       "id": "sql-04",
       "part": "sql",
-      "trace_id": "local-b1744f344a11452692a8d87977ab8e74",
-      "trace_kind": "local"
+      "trace_id": "cdc9d94cd4df450217a01bbc80b4f016",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4098,
+      "latency_ms": 14,
       "cost_usd": 0.0,
       "id": "sql-05",
       "part": "sql",
-      "trace_id": "local-e0bdf85289e94bc287a8c0a58c7deffd",
-      "trace_kind": "local"
+      "trace_id": "e39ded192e81d3d2328f2bf3a4c5f805",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4110,
+      "latency_ms": 15,
       "cost_usd": 0.0,
       "id": "sql-06",
       "part": "sql",
-      "trace_id": "local-5c36cb7a3e6d41f3ac161d67663a06e6",
-      "trace_kind": "local"
+      "trace_id": "910efd31f54068964b079d714748dd77",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4067,
+      "latency_ms": 15,
       "cost_usd": 0.0,
       "id": "sql-07",
       "part": "sql",
-      "trace_id": "local-ea8e9b6e1331414b9683ed0fe0ddeb56",
-      "trace_kind": "local"
+      "trace_id": "cbcb2c3d5d5c949cfde3e560ff27cbcf",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4093,
+      "latency_ms": 16,
       "cost_usd": 0.0,
       "id": "sql-08",
       "part": "sql",
-      "trace_id": "local-3c541c9c3b2f4ed29bbc250c263dcb11",
-      "trace_kind": "local"
+      "trace_id": "82b9247711a23ab4099c0b007b3d67dc",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4080,
+      "latency_ms": 14,
       "cost_usd": 0.0,
       "id": "sql-09",
       "part": "sql",
-      "trace_id": "local-195685c04aa541e49eea21118ebaffc8",
-      "trace_kind": "local"
+      "trace_id": "1d52c3fae15b3e1cca2d5680464af167",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4096,
+      "latency_ms": 15,
       "cost_usd": 0.0,
       "id": "sql-10",
       "part": "sql",
-      "trace_id": "local-2c4c3f0ffdc345f194f7dddfceeb6899",
-      "trace_kind": "local"
+      "trace_id": "2c5ee427737a9d3d85e280b9b005bbba",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4078,
+      "latency_ms": 17,
       "cost_usd": 0.0,
       "id": "sql-11",
       "part": "sql",
-      "trace_id": "local-0b92cf26345f4853b60228aff0855517",
-      "trace_kind": "local"
+      "trace_id": "379186608c85276975fa712a221b01b6",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4098,
+      "latency_ms": 15,
       "cost_usd": 0.0,
       "id": "sql-12",
       "part": "sql",
-      "trace_id": "local-3de3ab9b9f0e457182c9527d75a92656",
-      "trace_kind": "local"
+      "trace_id": "14543cd334ef0721abbe8a15ceb15ab3",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4076,
+      "latency_ms": 24,
       "cost_usd": 0.0,
       "id": "sql-13",
       "part": "sql",
-      "trace_id": "local-f288da90280345f6b64f8e3f74f5e595",
-      "trace_kind": "local"
+      "trace_id": "08eaf19a7df459158684b3d681181b7e",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4083,
+      "latency_ms": 24,
       "cost_usd": 0.0,
       "id": "sql-14",
       "part": "sql",
-      "trace_id": "local-6986e7d229934beb9349271cb4a5a44b",
-      "trace_kind": "local"
+      "trace_id": "b2113c660101addd4645349ec974093c",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4090,
+      "latency_ms": 25,
       "cost_usd": 0.0,
       "id": "sql-15",
       "part": "sql",
-      "trace_id": "local-441ed3b2acf0478d82f0b8c7a15c1898",
-      "trace_kind": "local"
+      "trace_id": "a18aec83fce6c65ffc1147da55a7a724",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4075,
+      "latency_ms": 21,
       "cost_usd": 0.0,
       "id": "sql-16",
       "part": "sql",
-      "trace_id": "local-7adcb97ed70640d091ebef24a54f844b",
-      "trace_kind": "local"
+      "trace_id": "671bb7c66188f1a45c55d3fded4e6618",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4069,
+      "latency_ms": 22,
       "cost_usd": 0.0,
       "id": "sql-17",
       "part": "sql",
-      "trace_id": "local-9cb8bbf4308b42a086a620893d9f28f1",
-      "trace_kind": "local"
+      "trace_id": "9cf68322afda94f0396d61e7004e7576",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4097,
+      "latency_ms": 22,
       "cost_usd": 0.0,
       "id": "sql-18",
       "part": "sql",
-      "trace_id": "local-79ff29010a5640e0aa9919b18f354729",
-      "trace_kind": "local"
+      "trace_id": "23d0742bd3775cc07f001f87319d78ce",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4082,
+      "latency_ms": 23,
       "cost_usd": 0.0,
       "id": "sql-19",
       "part": "sql",
-      "trace_id": "local-32196f696a2f4337a3454da47c3ea01d",
-      "trace_kind": "local"
+      "trace_id": "d72a646ab987cb9918e60469659db5c0",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "APIConnectionError"
+        "error": "InternalServerError"
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with APIConnectionError.",
+      "failure_reason": "Execution failed with InternalServerError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4068,
+      "latency_ms": 21,
       "cost_usd": 0.0,
       "id": "sql-20",
       "part": "sql",
-      "trace_id": "local-4a44b23774584b7c927a07575e449429",
-      "trace_kind": "local"
+      "trace_id": "62ec9136cd8c9e88eb8387de567e5ce3",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -360,12 +381,13 @@
       "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 16124,
+      "latency_ms": 18646,
       "cost_usd": 0.0,
       "id": "rag-01",
       "part": "rag",
-      "trace_id": "local-aa513d1d1a754dc1b96419812aadd580",
-      "trace_kind": "local"
+      "trace_id": "671e92724289fb8d0a44337f45abc78f",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -385,12 +407,13 @@
       "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4121,
+      "latency_ms": 32,
       "cost_usd": 0.0,
       "id": "rag-02",
       "part": "rag",
-      "trace_id": "local-d022022ebec24fb6bdd4225ca70f546b",
-      "trace_kind": "local"
+      "trace_id": "55605922489a85cf4f60a278b5de8569",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -405,12 +428,13 @@
       "usage_metadata_available": true,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 11,
+      "latency_ms": 12,
       "cost_usd": 0.0,
       "id": "rag-03",
       "part": "rag",
-      "trace_id": "local-ab08eeb72fed4d91a0688ca500aa6952",
-      "trace_kind": "local"
+      "trace_id": "4702e5ee0f71785fd08461fa8a312f7c",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -435,12 +459,13 @@
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4071,
+      "latency_ms": 32,
       "cost_usd": 0.0,
       "id": "rag-04",
       "part": "rag",
-      "trace_id": "local-1875d5d1a26742ea8213c982a1d67ca8",
-      "trace_kind": "local"
+      "trace_id": "1eb1fa8d45223b3bc6d216970a0eca28",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -460,12 +485,13 @@
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4115,
+      "latency_ms": 35,
       "cost_usd": 0.0,
       "id": "rag-05",
       "part": "rag",
-      "trace_id": "local-54cca960da0a4ee886f119876e29e65c",
-      "trace_kind": "local"
+      "trace_id": "9759b3d29be013046ed03378042191e6",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -486,12 +512,13 @@
       "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4074,
+      "latency_ms": 33,
       "cost_usd": 0.0,
       "id": "rag-06",
       "part": "rag",
-      "trace_id": "local-1c6f0c53612f43b49c92908efb0f398d",
-      "trace_kind": "local"
+      "trace_id": "e1bab0d21e015e9064d3e280496692ee",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -513,12 +540,13 @@
       "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4105,
+      "latency_ms": 30,
       "cost_usd": 0.0,
       "id": "rag-07",
       "part": "rag",
-      "trace_id": "local-b2cf7f3945f3452d98d33913e119a846",
-      "trace_kind": "local"
+      "trace_id": "e9343763594f2949c681a9361650b43b",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -539,12 +567,13 @@
       "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4075,
+      "latency_ms": 44,
       "cost_usd": 0.0,
       "id": "rag-08",
       "part": "rag",
-      "trace_id": "local-c64fe007607c46dea06c81098cee9878",
-      "trace_kind": "local"
+      "trace_id": "96c525d95a7475618fd30647f70e47c0",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -565,12 +594,13 @@
       "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4095,
+      "latency_ms": 21,
       "cost_usd": 0.0,
       "id": "rag-09",
       "part": "rag",
-      "trace_id": "local-54d9e0712adf481690211cf4263b6df2",
-      "trace_kind": "local"
+      "trace_id": "e37015118234d3e8fe16beb27469affe",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -596,12 +626,13 @@
       "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4086,
+      "latency_ms": 22,
       "cost_usd": 0.0,
       "id": "rag-10",
       "part": "rag",
-      "trace_id": "local-742db073e23f4cd2919f8bef0d5d1fb1",
-      "trace_kind": "local"
+      "trace_id": "4fddcb93c5ec3aad176faaaca1611276",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -626,12 +657,13 @@
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4088,
+      "latency_ms": 21,
       "cost_usd": 0.0,
       "id": "rag-11",
       "part": "rag",
-      "trace_id": "local-5f674b398bb14dbc832bfdd47f2b369e",
-      "trace_kind": "local"
+      "trace_id": "62d91f045565f2997f9fdb2837450516",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -654,12 +686,13 @@
       "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4077,
+      "latency_ms": 21,
       "cost_usd": 0.0,
       "id": "rag-12",
       "part": "rag",
-      "trace_id": "local-3da05d8733304271813a4ef764910b37",
-      "trace_kind": "local"
+      "trace_id": "13dec61135c4ce0ee008117f11065fed",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -685,12 +718,13 @@
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4084,
+      "latency_ms": 25,
       "cost_usd": 0.0,
       "id": "rag-13",
       "part": "rag",
-      "trace_id": "local-27847f70e5564cdd8d02643bdf246587",
-      "trace_kind": "local"
+      "trace_id": "1ceca14e534641e28587d07295dfe2c1",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -711,12 +745,13 @@
       "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4114,
+      "latency_ms": 32,
       "cost_usd": 0.0,
       "id": "rag-14",
       "part": "rag",
-      "trace_id": "local-80fb133c924b413ba10a2399eabd7e66",
-      "trace_kind": "local"
+      "trace_id": "5db2cd8d31b9e76ed3cd49a222ef4bdc",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -741,12 +776,13 @@
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4072,
+      "latency_ms": 24,
       "cost_usd": 0.0,
       "id": "rag-15",
       "part": "rag",
-      "trace_id": "local-ac4cb6fc950944068dda87eb46984e6e",
-      "trace_kind": "local"
+      "trace_id": "159aaf374eccfdbcd920903f4e771bb3",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -771,12 +807,13 @@
       "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4070,
+      "latency_ms": 23,
       "cost_usd": 0.0,
       "id": "rag-16",
       "part": "rag",
-      "trace_id": "local-bc83d838c2d74c4f98d83c83d9762186",
-      "trace_kind": "local"
+      "trace_id": "c4d0277f6b64959823d6211f1e7a8322",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -797,12 +834,13 @@
       "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4126,
+      "latency_ms": 24,
       "cost_usd": 0.0,
       "id": "rag-17",
       "part": "rag",
-      "trace_id": "local-9760716680ff4316970df0c16ede4e0d",
-      "trace_kind": "local"
+      "trace_id": "08767722a1a5c0444801094bbc01daac",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -829,12 +867,13 @@
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4047,
+      "latency_ms": 20,
       "cost_usd": 0.0,
       "id": "rag-18",
       "part": "rag",
-      "trace_id": "local-943fcf0e56a1461b81d09c0c75c855ff",
-      "trace_kind": "local"
+      "trace_id": "a96953cda2149609f26a8ec7c916ac9c",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -856,12 +895,13 @@
       "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4105,
+      "latency_ms": 22,
       "cost_usd": 0.0,
       "id": "rag-19",
       "part": "rag",
-      "trace_id": "local-4d979a7ff2fd43b9ba65c7b8a6abab4d",
-      "trace_kind": "local"
+      "trace_id": "5280058af2d6263a6973ac28f1fb7f7e",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
@@ -882,298 +922,314 @@
       "failure_reason": "Expected policy facts or citations were missing, or the answer was refused.",
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 4070,
+      "latency_ms": 21,
       "cost_usd": 0.0,
       "id": "rag-20",
       "part": "rag",
-      "trace_id": "local-e115a51af8e6427c8806b66b073dcd91",
-      "trace_kind": "local"
+      "trace_id": "c0068ad966e4df26b91c6c370b4fb881",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 28006,
+      "latency_ms": 9450,
       "cost_usd": 0.0,
       "id": "agent-01",
       "part": "agent",
-      "trace_id": "local-b1d61b69067e49d98fad01a5d6cd35c7",
-      "trace_kind": "local"
+      "trace_id": "4ad6601985f0c401aebb9db06b4f092b",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 26944,
+      "latency_ms": 6784,
       "cost_usd": 0.0,
       "id": "agent-02",
       "part": "agent",
-      "trace_id": "local-44849677a3ce4c3fa30ad9b204ab13fd",
-      "trace_kind": "local"
+      "trace_id": "89e818d2398356c8afc8ea91b12dd66f",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 27449,
+      "latency_ms": 6764,
       "cost_usd": 0.0,
       "id": "agent-03",
       "part": "agent",
-      "trace_id": "local-75a17dffd54a4d1b98567f2d25b0c66b",
-      "trace_kind": "local"
+      "trace_id": "d278f205b4ee2b9a3a2a37eb052d1527",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 26512,
+      "latency_ms": 7042,
       "cost_usd": 0.0,
       "id": "agent-04",
       "part": "agent",
-      "trace_id": "local-3696519f7ff24052b68dd9033b61bc08",
-      "trace_kind": "local"
+      "trace_id": "eb246e4171f3a0c0e9296ee732503894",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 26582,
+      "latency_ms": 7054,
       "cost_usd": 0.0,
       "id": "agent-05",
       "part": "agent",
-      "trace_id": "local-34dfef2a7fe34ee591db020c3f7abc22",
-      "trace_kind": "local"
+      "trace_id": "9e5be4227311d4122665aca80e091387",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 27356,
+      "latency_ms": 6538,
       "cost_usd": 0.0,
       "id": "agent-06",
       "part": "agent",
-      "trace_id": "local-5ddb90ea3e744d1d9db831df13b2aa12",
-      "trace_kind": "local"
+      "trace_id": "ab609c4441292efa365c56b369924735",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 27386,
+      "latency_ms": 6336,
       "cost_usd": 0.0,
       "id": "agent-07",
       "part": "agent",
-      "trace_id": "local-8693a10fc45f4093be8aaf770acb67d8",
-      "trace_kind": "local"
+      "trace_id": "b54e2b204b8b48751928eaa219e4dc71",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 26964,
+      "latency_ms": 8118,
       "cost_usd": 0.0,
       "id": "agent-08",
       "part": "agent",
-      "trace_id": "local-24395f8d74a34579bb986064f3eb4d56",
-      "trace_kind": "local"
+      "trace_id": "eb57d499b7e956765e50ec17fe98ceb8",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 27013,
+      "latency_ms": 5916,
       "cost_usd": 0.0,
       "id": "agent-09",
       "part": "agent",
-      "trace_id": "local-0c5ae7f4b352425e939ca1c5d27d4d93",
-      "trace_kind": "local"
+      "trace_id": "eed2425ff8ae3252e1e2cb4b71208b18",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 27257,
+      "latency_ms": 6792,
       "cost_usd": 0.0,
       "id": "agent-10",
       "part": "agent",
-      "trace_id": "local-cf520644a0c940208c98b463843c93b9",
-      "trace_kind": "local"
+      "trace_id": "fe7362fa070bf1a340de9dd77e6905d4",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 26393,
+      "latency_ms": 6876,
       "cost_usd": 0.0,
       "id": "agent-11",
       "part": "agent",
-      "trace_id": "local-30eb660676774f1aa67d737a1e036230",
-      "trace_kind": "local"
+      "trace_id": "6680887f3ff18f3797e6e556362e4054",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 26940,
+      "latency_ms": 6914,
       "cost_usd": 0.0,
       "id": "agent-12",
       "part": "agent",
-      "trace_id": "local-f3ac0e52fdff435d92474c7e5a7bacd0",
-      "trace_kind": "local"
+      "trace_id": "1ccbdb96998a0f55c0ca8d56c3a13d6b",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 27193,
+      "latency_ms": 6330,
       "cost_usd": 0.0,
       "id": "agent-13",
       "part": "agent",
-      "trace_id": "local-5196dc0089d54030bbfb74cb07be766f",
-      "trace_kind": "local"
+      "trace_id": "14bf3e0525680752e6c793abde6cd422",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 27023,
+      "latency_ms": 6649,
       "cost_usd": 0.0,
       "id": "agent-14",
       "part": "agent",
-      "trace_id": "local-46bb42d639c14bf7bb6c4cca9cb4cb0f",
-      "trace_kind": "local"
+      "trace_id": "5c198d7de6c6017b660047be5017e098",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     },
     {
       "output": {
-        "error": "OpenAIConnectionError",
+        "error": "OpenAIAPIError",
         "trace": [],
         "tool_outputs": []
       },
       "correct": false,
       "grounded": null,
-      "failure_reason": "Execution failed with OpenAIConnectionError.",
+      "failure_reason": "Execution failed with OpenAIAPIError.",
       "usage_metadata_available": false,
       "tokens_in": 0,
       "tokens_out": 0,
-      "latency_ms": 26696,
+      "latency_ms": 7035,
       "cost_usd": 0.0,
       "id": "agent-15",
       "part": "agent",
-      "trace_id": "local-debf18d65225497e9a22cc9b188976cd",
-      "trace_kind": "local"
+      "trace_id": "2e254d3dfe9b0055030c13786d344f06",
+      "trace_kind": "langfuse",
+      "trace_verified": true
     }
   ],
-  "environment_warning": "Ollama is not reachable at http://localhost:11434. Start Ollama, then pull 'qwen2.5:7b'."
+  "environment_warning": "Configured model 'qwen2.5:7b' is not installed in Ollama. Run: ollama pull qwen2.5:7b"
 }

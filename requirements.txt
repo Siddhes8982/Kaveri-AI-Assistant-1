@@ -9,3 +9,4 @@ faiss-cpu
 pymupdf
 pandas
 pytest
+langfuse>=5,<6
