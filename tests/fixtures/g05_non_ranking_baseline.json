@@ -1,0 +1,38 @@
+{
+  "q1": {
+    "sql": "SELECT COUNT(*) AS product_count FROM products WHERE category = 'Spices'",
+    "answer_value": 11
+  },
+  "q2": {
+    "sql": "SELECT ROUND(SUM(o.total_amount), 2) AS revenue FROM orders AS o JOIN customers AS c ON o.customer_id = c.customer_id WHERE c.country = 'India' AND o.order_date >= '2024-01-01' AND o.order_date < '2025-01-01'",
+    "answer_value": 23146.13
+  },
+  "q4": {
+    "sql": "SELECT COUNT(*) AS order_count FROM orders WHERE sales_channel = 'Online' AND order_date >= '2023-01-01' AND order_date < '2024-01-01'",
+    "answer_value": 182
+  },
+  "q5": {
+    "sql": "SELECT ROUND(AVG(list_price), 2) AS average_list_price FROM products WHERE category = 'Textiles'",
+    "answer_value": 19.01
+  },
+  "q7": {
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS customer_count FROM orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01'",
+    "answer_value": 104
+  },
+  "q8": {
+    "sql": "SELECT SUM(oi.quantity) AS total_units_sold FROM order_items AS oi JOIN products AS p ON oi.product_id = p.product_id JOIN orders AS o ON oi.order_id = o.order_id WHERE p.category = 'Tea & Coffee' AND o.status <> 'cancelled' AND o.order_date >= '2024-01-01' AND o.order_date < '2025-01-01'",
+    "answer_value": 4787
+  },
+  "q9": {
+    "sql": "SELECT ROUND(COUNT(CASE WHEN o.status = 'cancelled' THEN 1 ELSE NULL END) * 100.0 / COUNT(*), 2) AS cancelled_percentage FROM orders AS o WHERE o.order_date >= '2024-01-01' AND o.order_date < '2025-01-01'",
+    "answer_value": 5.53
+  },
+  "q11": {
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS customer_count FROM customers WHERE segment = 'Wholesale'",
+    "answer_value": 63
+  },
+  "q12": {
+    "sql": "SELECT ROUND(SUM(total_amount), 2) AS revenue FROM orders WHERE order_date >= '2025-01-01' AND order_date < '2025-04-01'",
+    "answer_value": 96636.51
+  }
+}

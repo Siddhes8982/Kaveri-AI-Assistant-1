@@ -1,0 +1,10 @@
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+agent_history.db
+*.sqlite
+*.sqlite3
+kaveri.db

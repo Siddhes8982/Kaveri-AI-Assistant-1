@@ -1,0 +1,11 @@
+langchain
+langchain-openai
+openai
+python-dotenv
+sqlalchemy
+chromadb
+sentence-transformers
+faiss-cpu
+pymupdf
+pandas
+pytest
