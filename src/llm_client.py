@@ -158,7 +158,11 @@ class LLMClient:
             extra["temperature"] = temperature
         reply = Reply(streamed=stream, model=self.model)
         if not stream:
-            response = self._call(messages=messages, **extra)
+            try:
+                response = self._call(messages=messages, **extra)
+            except Exception:
+                self.usage_metadata_missing += 1
+                raise
             self._record_usage(getattr(response, "usage", None), reply)
             reply.model = getattr(response, "model", None) or self.model
             message = response.choices[0].message
@@ -173,9 +177,13 @@ class LLMClient:
                                              stream_options={"include_usage": True}, **extra)
                     reply.model = getattr(stream_obj, "model", None) or self.model
                     self._consume_stream(stream_obj, reply, on_token, self._record_usage)
+                    if not reply.usage:
+                        self.usage_metadata_missing += 1
                     break
                 except openai.RateLimitError as error:
                     if attempt == self.max_retries or reply.chunks or reply.tool_calls:
+                        if not reply.usage:
+                            self.usage_metadata_missing += 1
                         raise
                     wait = _retry_wait(error, attempt - 1)
                     logger.warning("OpenRouter rate limit; retry %d/%d in %.2f seconds", attempt,
@@ -184,6 +192,8 @@ class LLMClient:
                     self.sleep(wait)
                 except Exception:
                     # Stream fragments are assembled locally; do not replay after any delivery.
+                    if not reply.usage:
+                        self.usage_metadata_missing += 1
                     if reply.chunks or reply.tool_calls:
                         raise
                     raise
