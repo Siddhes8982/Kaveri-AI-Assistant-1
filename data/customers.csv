@@ -1,0 +1,132 @@
+customer_id,company_name,country,city,region_id,segment,joined_on
+C001,Berlin Gourmet Spice GmbH,Germany,Berlin,R1,Wholesale,2021-09-19
+C002,Rome Living Pantry S.r.l.,Italy,Rome,R1,Retail,2021-02-04
+C003,Doha Trade Foods WLL,Qatar,Doha,R2,Wholesale,2021-07-22
+C004,Singapore Textiles Spice Pte Ltd,Singapore,Singapore,R3,Distributor,2021-08-07
+C005,Rio de Janeiro Spice Living Ltda,Brazil,Rio de Janeiro,R4,Retail,2021-08-12
+C006,Frankfurt Spice Organics GmbH, Germany ,Frankfurt,R1,Wholesale,2022-02-21
+C007,Toronto Craft Gourmet Ltd.,Canada,Toronto,R4,Distributor,2022-04-29
+C008,Rotterdam Market Harvest B.V., Netherlands ,Rotterdam,R1,Wholesale,2021-09-02
+C009,Turin Gourmet Organics S.r.l.,Italy,Turin,R1,Retail,2022-04-29
+C010,Cologne Market Craft GmbH, Germany  ,Cologne,R1,Wholesale,2021-09-14
+C011,Osaka Market Living K.K.,Japan,Osaka,R3,Wholesale,2022-05-11
+C012,Berlin Living Fresh GmbH,Germany,Berlin,R1,Wholesale,2022-11-02
+C013,Frankfurt Craft Heritage GmbH,Germany,Frankfurt,R1,Wholesale,2021-03-15
+C014,Rio de Janeiro Global Pantry Ltda,Brazil,Rio de Janeiro,R4,Wholesale,2022-07-21
+C015,Singapore Bazaar Market Pte Ltd,Singapore,Singapore,R3,Distributor,2022-07-09
+C016,Perth Home Natural Pty Ltd,Australia,Perth,R3,Wholesale,2021-12-22
+C017,Kandy Fresh Pantry (Pvt) Ltd,Sri Lanka,Kandy,R5,Retail,2022-10-10
+C018,Toronto Organics Fresh Ltd.,Canada,Toronto,R4,Distributor,2021-03-01
+C019,Hamburg Imports Harvest GmbH, Germany  ,Hamburg,R1,Retail,2021-12-08
+C020,Rio de Janeiro Trade Foods Ltda,Brazil,Rio de Janeiro,R4,Distributor,2021-03-25
+C021,Abu Dhabi Spice Craft LLC,United Arab Emirates,Abu Dhabi,R2,Wholesale,2021-02-20
+C022,Delhi Heritage Market Pvt Ltd,India,Delhi,R5,Wholesale,2022-09-18
+C023,Perth Global Trade Pty Ltd,Australia,Perth,R3,Distributor,2022-08-05
+C024,Delhi Gourmet Imports Pvt Ltd,India,Delhi,R5,Wholesale,2021-03-21
+C025,Chittagong Textiles Market Ltd,Bangladesh,Chittagong,R5,Distributor,2022-11-27
+C026,Berlin Bazaar Organics GmbH,Germany,Berlin,R1,Wholesale,2021-04-02
+C027,Munich Trade Imports GmbH,Germany,Munich,R1,Retail,2021-01-22
+C028,Sydney Spice Pantry Pty Ltd,Australia,Sydney,R3,Retail,2022-02-06
+C029,Melbourne Bazaar Natural Pty Ltd,Australia,Melbourne,R3,Retail,2021-10-26
+C030,Frankfurt Spice Harvest GmbH,Germany,Frankfurt,R1,Retail,2021-09-02
+C031,Bengaluru Pantry Foods Pvt Ltd,India,Bengaluru,R5,Wholesale,2022-08-16
+C032,Hamburg Pantry Fresh GmbH,Germany,Hamburg,R1,Wholesale,2021-07-21
+C033,Rotterdam Living Gourmet B.V.,Netherlands,Rotterdam,R1,Wholesale,2022-05-09
+C034,Munich Gourmet Foods GmbH,Germany,Munich,R1,Wholesale,2022-11-28
+C035,Abu Dhabi Global Harvest LLC,United Arab Emirates,Abu Dhabi,R2,Retail,2021-06-24
+C036,Riyadh Market Spice Trading Co.,Saudi Arabia,Riyadh,R2,Retail,2021-10-29
+C037,Melbourne Imports Trade Pty Ltd,Australia,Melbourne,R3,Wholesale,2021-04-11
+C038,Osaka Trade Harvest K.K.,Japan,Osaka,R3,Retail,2021-02-13
+C039,Turin Bazaar Heritage S.r.l.,Italy,Turin,R1,Retail,2022-01-26
+C040,Kandy Market Heritage (Pvt) Ltd,Sri Lanka,Kandy,R5,Wholesale,2022-09-22
+C041,Houston Imports Market Inc.,United States,Houston,R4,Retail,2021-09-15
+C042,Lyon Harvest Textiles SARL,France,Lyon,R1,Wholesale,2022-02-09
+C043,Munich Bazaar Organics GmbH,Germany  ,Munich,R1,Retail,2021-12-19
+C044,Singapore Natural Global Pte Ltd,Singapore,Singapore,R3,Wholesale,2021-04-05
+C045,Osaka Trade Bazaar K.K.,Japan,Osaka,R3,Wholesale,2022-11-10
+C046,Marseille Foods Organics SARL,France,Marseille,R1,Retail,2021-08-20
+C047,Sharjah Harvest Natural LLC,United Arab Emirates,Sharjah,R2,Distributor,2021-05-01
+C048,Toronto Global Harvest Ltd.,Canada,Toronto,R4,Distributor,2022-03-06
+C049,Jeddah Organics Heritage Trading Co.,Saudi Arabia,Jeddah,R2,Wholesale,2021-12-28
+C050,Cologne Gourmet Market GmbH,Germany,Cologne,R1,Retail,2022-11-08
+C051,Munich Market Pantry GmbH,Germany,Munich,R1,Distributor,2022-11-25
+C052,Frankfurt Foods Natural GmbH,Germany,Frankfurt,R1,Retail,2021-07-04
+C053,New York Natural Bazaar Inc.,United States,New York,R4,Wholesale,2021-09-24
+C054,Lyon Imports Trade SARL,France,Lyon,R1,Wholesale,2022-11-27
+C055,Amsterdam Living Textiles B.V.,Netherlands,Amsterdam,R1,Distributor,2022-05-10
+C056,Vancouver Bazaar Global Ltd.,Canada,Vancouver,R4,Distributor,2021-04-02
+C057,Jeddah Harvest Gourmet Trading Co.,Saudi Arabia,Jeddah,R2,Retail,2021-01-18
+C058,Manchester Trade Gourmet Ltd,United Kingdom,Manchester,R1,Retail,2022-01-02
+C059,Sharjah Home Organics LLC,United Arab Emirates,Sharjah,R2,Wholesale,2022-04-12
+C060,Tokyo Heritage Living K.K.,Japan  ,Tokyo,R3,Wholesale,2021-03-08
+C061,Vancouver Bazaar Heritage Ltd.,Canada,Vancouver,R4,Wholesale,2021-02-27
+C062,Munich Market Textiles GmbH,Germany,Munich,R1,Wholesale,2022-03-16
+C063,Amsterdam Fresh Global B.V.,Netherlands,Amsterdam,R1,Wholesale,2021-01-21
+C064,Osaka Harvest Trade K.K.,Japan,Osaka,R3,Retail,2022-07-05
+C065,Kandy Market Home (Pvt) Ltd,Sri Lanka,Kandy,R5,Wholesale,2022-03-19
+C066,Singapore Fresh Living Pte Ltd,Singapore,Singapore,R3,Retail,2022-06-13
+C067,Jeddah Imports Home Trading Co.,Saudi Arabia,Jeddah,R2,Retail,2022-05-09
+C068,Marseille Market Home SARL, France ,Marseille,R1,Wholesale,2021-02-27
+C069,Doha Spice Trade WLL,Qatar,Doha,R2,Distributor,2022-08-04
+C070,Munich Imports Market GmbH,Germany,Munich,R1,Wholesale,2021-12-07
+C071,Chittagong Gourmet Living Ltd,Bangladesh,Chittagong,R5,Retail,2021-03-10
+C072,Singapore Global Textiles Pte Ltd,Singapore,Singapore,R3,Wholesale,2021-10-12
+C073,Doha Organics Pantry WLL,Qatar,Doha,R2,Wholesale,2022-04-26
+C074,Kandy Organics Heritage (Pvt) Ltd,Sri Lanka,Kandy,R5,Distributor,2021-12-22
+C075,Abu Dhabi Foods Market LLC,United Arab Emirates,Abu Dhabi,R2,Wholesale,2022-02-13
+C076,Osaka Bazaar Imports K.K.,Japan,Osaka,R3,Wholesale,2022-01-18
+C074,Kandy Organics Heritage (Pvt) Ltd,Sri Lanka,Kandy,R5,Distributor,2021-12-22
+C077,Riyadh Home Trade Trading Co.,Saudi Arabia,Riyadh,R2,Retail,2021-10-02
+C076,Osaka Bazaar Imports K.K.,Japan,Osaka,R3,Wholesale,2022-01-18
+C078,Chittagong Heritage Natural Ltd,Bangladesh,Chittagong,R5,Retail,2021-03-11
+C077,Riyadh Home Trade Trading Co.,Saudi Arabia,Riyadh,R2,Retail,2021-10-02
+C079,Munich Global Spice GmbH,Germany,Munich,R1,Retail,2022-01-05
+C080,Frankfurt Fresh Gourmet GmbH,Germany,Frankfurt,R1,Retail,2021-06-21
+C081,Kuala Lumpur Harvest Global Sdn Bhd,Malaysia,Kuala Lumpur,R3,Wholesale,2022-05-06
+C082,New York Home Living Inc.,United States ,New York,R4,Retail,2022-07-16
+C083,Dhaka Living Heritage Ltd, Bangladesh ,Dhaka,R5,Retail,2022-06-09
+C084,Penang Gourmet Market Sdn Bhd,Malaysia,Penang,R3,Retail,2022-08-11
+C085,Marseille Gourmet Textiles SARL,France,Marseille,R1,Distributor,2021-09-15
+C086,London Market Natural Ltd,United Kingdom,London,R1,Wholesale,2021-10-02
+C087,Riyadh Textiles Fresh Trading Co.,Saudi Arabia,Riyadh,R2,Retail,2022-03-28
+C088,Singapore Foods Heritage Pte Ltd,Singapore,Singapore,R3,Retail,2021-07-06
+C089,Doha Organics Living WLL,Qatar,Doha,R2,Wholesale,2021-03-24
+C090,Vancouver Imports Trade Ltd.,Canada,Vancouver,R4,Retail,2022-02-20
+C091,Melbourne Organics Gourmet Pty Ltd,Australia ,Melbourne,R3,Wholesale,2021-06-24
+C092,Tokyo Market Fresh K.K.,Japan,Tokyo,R3,Wholesale,2021-09-21
+C093,Chittagong Home Harvest Ltd,Bangladesh,Chittagong,R5,Wholesale,2021-07-17
+C094,Jeddah Global Bazaar Trading Co.,Saudi Arabia,Jeddah,R2,Wholesale,2022-08-30
+C095,Chennai Spice Trade Pvt Ltd,India,Chennai,R5,Distributor,2022-09-06
+C096,Chittagong Trade Harvest Ltd,Bangladesh,Chittagong,R5,Retail,2021-05-06
+C097,Frankfurt Home Craft GmbH,Germany,Frankfurt,R1,Retail,2022-06-20
+C098,Kuala Lumpur Fresh Pantry Sdn Bhd,Malaysia,Kuala Lumpur,R3,Wholesale,2022-10-20
+C099,Lyon Natural Bazaar SARL,France,Lyon,R1,Wholesale,2021-06-06
+C100,Rome Organics Living S.r.l.,Italy,Rome,R1,Wholesale,2022-09-24
+C101,Doha Natural Spice WLL,Qatar,Doha,R2,Wholesale,2021-08-23
+C102,Cologne Home Market GmbH,Germany,Cologne,R1,Distributor,2022-03-25
+C103,Lyon Natural Imports SARL,France,Lyon,R1,Wholesale,2022-08-25
+C104,Hamburg Trade Living GmbH,Germany,Hamburg,R1,Retail,2022-06-26
+C105,Kuala Lumpur Pantry Foods Sdn Bhd, Malaysia  ,Kuala Lumpur,R3,Wholesale,2021-10-23
+C106,Singapore Harvest Imports Pte Ltd,Singapore,Singapore,R3,Retail,2021-11-29
+C107,Chicago Gourmet Organics Inc.,United States,Chicago,R4,Retail,2021-05-25
+C108,Houston Imports Textiles Inc.,United States,Houston,R4,Wholesale,2021-06-06
+C109,Melbourne Market Gourmet Pty Ltd,Australia,Melbourne,R3,Distributor,2021-08-24
+C110,Vancouver Harvest Home Ltd.,Canada,Vancouver,R4,Retail,2022-01-30
+C111,Hamburg Market Natural GmbH,Germany,Hamburg,R1,Wholesale,2022-01-06
+C112,Dhaka Home Fresh Ltd,Bangladesh,Dhaka,R5,Distributor,2021-05-11
+C113,Doha Living Market WLL,Qatar,Doha,R2,Wholesale,2022-02-15
+C114,Chittagong Trade Global Ltd,  Bangladesh  ,Chittagong,R5,Distributor,2021-12-29
+C115,Delhi Heritage Gourmet Pvt Ltd,India,Delhi,R5,Wholesale,2021-06-06
+C116,Sharjah Global Trade LLC,United Arab Emirates,Sharjah,R2,Wholesale,2021-06-21
+C117,Rio de Janeiro Fresh Imports Ltda,Brazil,Rio de Janeiro,R4,Wholesale,2021-09-05
+C118,Turin Organics Market S.r.l.,Italy,Turin,R1,Wholesale,2021-03-02
+C119,Frankfurt Textiles Harvest GmbH,Germany,Frankfurt,R1,Wholesale,2021-05-17
+C120,Jeddah Heritage Living Trading Co.,Saudi Arabia,Jeddah,R2,Retail,2022-11-11
+C121,Cologne Bazaar Market GmbH,Germany,Cologne,R1,Wholesale,2021-10-20
+C122,Chennai Textiles Organics Pvt Ltd,India,Chennai,R5,Wholesale,2021-05-22
+C123,Kuala Lumpur Market Fresh Sdn Bhd,Malaysia,Kuala Lumpur,R3,Wholesale,2021-10-28
+C124,Cologne Pantry Heritage GmbH,Germany,Cologne,R1,Wholesale,2022-08-14
+C125,Colombo Harvest Living (Pvt) Ltd,Sri Lanka,Colombo,R5,Distributor,2021-01-11
+C126,Riyadh Home Natural Trading Co.,Saudi Arabia,Riyadh,R2,Distributor,2022-03-03
+C127,Leicester Gourmet Home Ltd,United Kingdom,Leicester,R1,Retail,2022-09-17
+C128,Milan Global Trade S.r.l.,Italy,Milan,R1,Distributor,2022-08-15

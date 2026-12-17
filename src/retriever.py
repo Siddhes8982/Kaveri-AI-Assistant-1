@@ -10,6 +10,7 @@ from langchain_core.retrievers import BaseRetriever
 
 from src import rag
 from src.lc import chat_model
+from src.security import canary_line, guard_output, wrap_untrusted
 from src.sql_assistant import parse_json   # midstone 5
 
 
@@ -97,14 +98,15 @@ class PolicyRetriever(BaseRetriever):
 
 
 def _format(docs: list[Document]) -> str:
-    return "\n\n".join(f"<extract source=\"{d.metadata['source']}\" page=\"{d.metadata['page']}\">\n"
-                       f"{d.page_content}\n</extract>" for d in docs)
+    return "\n\n".join(wrap_untrusted(
+        f"SOURCE: {d.metadata['source']}; PAGE: {d.metadata['page']}\n{d.page_content}",
+        d.metadata["source"]) for d in docs)
 
 
 def rag_chain(llm=None):
     """question -> retriever -> grounded prompt -> model -> P4 JSON."""
     with open(rag.PROMPT, encoding="utf-8") as f:
-        system = f.read()
+        system = f.read() + "\n" + canary_line()
     prompt = ChatPromptTemplate.from_messages([
         ("system", "{system}"),
         ("human", "Document extracts:\n{context}\n\nQuestion: {question}")])
@@ -129,6 +131,8 @@ def rag_chain(llm=None):
             return dict(rag.REFUSAL)
         cited = _validated_citations(out["citations"], docs)
         if out["refused"] or not cited:
+            return dict(rag.REFUSAL)
+        if guard_output(answer) != answer:
             return dict(rag.REFUSAL)
         return {"answer": answer, "citations": cited, "answer_days": days, "refused": False}
 
