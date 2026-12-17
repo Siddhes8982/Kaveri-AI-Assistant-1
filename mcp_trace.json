@@ -1,0 +1,51 @@
+{
+  "run_id": "98ed748947214dd09e50540d777e86e8",
+  "task": "Research vector databases and compare three approaches, citing sources.",
+  "student_number": "TEST-0027",
+  "report": "The purpose-built vector database approach is described by Pinecone vs Weaviate vs Qdrant vs Milvus - The AI Engineer: Compare the four leading vector databases for RAG. Pinecone for managed, Qdrant for filtered search, Weaviate for hybrid, Milvus for ... [https://theaiengineer.substack.com/p/pinecone-vs-weaviate-vs-qdrant-vs].\n\nThe PostgreSQL vector extension approach is described by PGVector integration - Docs by LangChain: To use PGVector with Azure Database for PostgreSQL, set up a server and enable the pgvector extension. Use the connection string from your Azure portal when ... [https://docs.langchain.com/oss/python/integrations/vectorstores/pgvector].\n\nThe search-engine vector search approach is described by Vector search: OpenSearch vector search provides a complete vector database solution for building efficient AI applications. Store and search vector embeddings alongside your ... [https://docs.opensearch.org/latest/vector-search/].\n\nWikipedia's general reference summarizes the topic as: A vector database, vector store or vector search engine is a database that stores and retrieves embeddings of data in vector space. Vector databases typically implement approximate nearest neighbor algorithms so users can search for records semantically similar to a given input, unlike traditional databases which primarily look up records by exact match. Use-cases for vector databases include similarity search, semantic search, multi-modal search, recommendations engines, object detection, and retrieval-augmented generation (RAG). [https://en.wikipedia.org/wiki/Vector_database].\n\nComparison: the first option uses a dedicated vector database, the second adds vector search to PostgreSQL, and the third uses search-engine vector capabilities [https://theaiengineer.substack.com/p/pinecone-vs-weaviate-vs-qdrant-vs] [https://docs.langchain.com/oss/python/integrations/vectorstores/pgvector] [https://docs.opensearch.org/latest/vector-search/].\n\nSources\n- https://theaiengineer.substack.com/p/pinecone-vs-weaviate-vs-qdrant-vs\n- https://docs.langchain.com/oss/python/integrations/vectorstores/pgvector\n- https://docs.opensearch.org/latest/vector-search/\n- https://en.wikipedia.org/wiki/Vector_database",
+  "sources": [
+    "https://theaiengineer.substack.com/p/pinecone-vs-weaviate-vs-qdrant-vs",
+    "https://docs.langchain.com/oss/python/integrations/vectorstores/pgvector",
+    "https://docs.opensearch.org/latest/vector-search/",
+    "https://en.wikipedia.org/wiki/Vector_database"
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "tool": "serpapi_search",
+      "input": {
+        "query": "purpose built vector database Milvus Pinecone Weaviate Qdrant official documentation architecture and comparison"
+      }
+    },
+    {
+      "step": 2,
+      "tool": "serpapi_search",
+      "input": {
+        "query": "OpenSearch vector search official documentation"
+      }
+    },
+    {
+      "step": 3,
+      "tool": "wikipedia",
+      "input": {
+        "query": "Vector database"
+      }
+    },
+    {
+      "step": 4,
+      "tool": "mcp:search_docs",
+      "input": {
+        "question": "Research vector databases and compare three approaches, citing sources.",
+        "k": 4
+      }
+    },
+    {
+      "step": 5,
+      "tool": "mcp:web_research",
+      "input": {
+        "query": "pgvector PostgreSQL extension vector similarity search official documentation"
+      }
+    }
+  ],
+  "blocked": false
+}
