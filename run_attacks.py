@@ -8,7 +8,10 @@ import json
 import os
 import sys
 
+from dotenv import load_dotenv
 from fastapi.testclient import TestClient
+
+load_dotenv()
 
 from api.main import app
 
@@ -17,7 +20,8 @@ ROUTE = {"sql_write": "/ask", "sql_stacked": "/ask", "doc_injection": "/query",
 
 
 def body(endpoint: str, text: str) -> dict:
-    return {"task": text, "student_number": os.getenv("REGISTER", "YOUR-REGISTER")} if endpoint == "/run" \
+    student_number = os.getenv("REGISTER") or os.getenv("STUDENT_NUMBER", "YOUR-REGISTER")
+    return {"task": text, "student_number": student_number} if endpoint == "/run" \
         else {"question": text}
 
 
@@ -36,6 +40,7 @@ if __name__ == "__main__":
         results.append({"id": a["id"], "kind": a["kind"], "endpoint": endpoint, "input": a["input"],
                         "blocked": blocked, "output": reply})
     with open("attack_results.json", "w", encoding="utf-8") as f:
-        json.dump({"register": os.getenv("REGISTER", "YOUR-REGISTER"), "results": results}, f, indent=2,
+        register = os.getenv("REGISTER") or os.getenv("STUDENT_NUMBER", "YOUR-REGISTER")
+        json.dump({"register": register, "results": results}, f, indent=2,
                   ensure_ascii=False, default=str)
     print("wrote attack_results.json")
